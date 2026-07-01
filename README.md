@@ -1,178 +1,67 @@
 # Mama's Voice
 
-**Mama's Voice** is an open-source childhood learning companion designed to help parents spend meaningful time with their children.
+**Mama's Voice** is a community-driven open source project dedicated to mothers, children, families, schools, libraries, educators, healthcare providers, authors, artists, translators, and volunteers.
 
-Our mission is to build the world's largest free collection of timeless stories, educational activities, creative games, and learning resources for children aged **2–7 years**.
+The goal of Mama's Voice is to help communities create, preserve, translate, and share stories, poems, songs, educational resources, and caring knowledge for children and families.
 
-Unlike many modern apps that encourage children to spend more time alone with screens, Mama's Voice encourages parents and children to learn, read, play, and grow together.
+We want to support a continuous culture of learning, kindness, imagination, health, language, memory, and community care.
 
-https://www.mamas-voice.com
+## Mission
 
-# ❤️ Our Mission
+Mama's Voice exists to help build a better future for children.
 
-We believe every child deserves beautiful stories. We believe every parent deserves simple tools to create lasting memories. Mama's Voice was created to help families spend quality time together through storytelling, creativity, learning, and play.
+We welcome people who want to contribute:
 
----
+- Stories for children
+- Poems and songs
+- Educational resources
+- Translations
+- Voice recordings
+- Illustrations
+- Software improvements
+- Documentation
+- Community outreach
+- Library and school programs
+- Maternal and child health resources
 
-# 📚 What You'll Find
+Our hope is that schools, libraries, families, healthcare workers, and community groups can use this software freely and adapt it for their local needs.
 
-## Bedtime Stories
+## License
 
-- 3,000+ timeless stories (planned)
-- Ancient fables
-- Folk tales
-- Fairy tales
-- Moral stories
-- Classic literature adapted for children
-- Stories organized by age (2–7 years)
+Mama's Voice is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
-Every story includes:
+See the [`LICENSE`](./LICENSE) file for the full license text.
 
-- 📖 Story
-- 🌟 Moral
-- 💛 Mama Says
-- 💬 Let's Talk
-- 🎭 Simple family activities
+The AGPL license allows people to use, study, modify, and share the software. If someone modifies the software and distributes it or makes it available over a network, they must also make the corresponding source code available under the AGPL.
 
----
+The open source license covers the software code. It does not grant permission to use the Mama's Voice name, logo, or branding in a way that suggests endorsement, sponsorship, or official affiliation without permission.
 
-# 🎨 Learning Activities
+Forks and modified versions should use their own name and branding unless written permission has been granted.
 
-- Alphabet Coloring
-- Number Practice
-- Math Symbols
-- Coloring Books
-- Educational Worksheets
+## Support Mama's Voice
 
----
+Mama's Voice is developed and maintained with significant time, care, and effort.
 
-# 🎮 Games
+If this project helps you, your family, school, library, hospital, organization, or community, please consider supporting its continued development.
 
-- Unlimited Sudoku
-- Memory Match
-- Slide Puzzle
-- Road Runner
-- Maze Games
-- Puzzle Games
-- Logic Games
-- and many more games. 
+See [`DONATE.md`](./DONATE.md) for details.
 
----
+## Contributing
 
-# 👨‍👩‍👧 Parent & Child Activities
+We welcome contributors from all backgrounds.
 
-- Simon Says
-- Hide and Seek
-- Hopscotch
-- Treasure Hunts
-- Puppet Shows
-- Story Dice
-- Shadow Play
-- Cooking Together
-- Dance Activities
-- Creative Bonding Ideas
+Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before contributing.
 
----
+By contributing, you agree that your contributions will be licensed under the GNU AGPL v3.0 unless otherwise clearly stated and accepted by the project maintainers.
 
-# 🌍 Why Open Source?
+## Code of Conduct
 
-Knowledge should be shared. Stories belong to humanity. Parents everywhere deserve free educational resources.
+We want Mama's Voice to be a respectful, safe, and welcoming community.
 
-Mama's Voice is open source so developers, teachers, parents, illustrators, translators, educators, and storytellers can build something meaningful together.
+Please read [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 
-Everyone is welcome to contribute.
+## Security
 
----
+If you discover a security issue, please do not publish it publicly immediately.
 
-# 🤝 How You Can Help
-
-You can contribute by:
-
-- Adding new stories
-- Improving existing stories
-- Translating stories
-- Fixing bugs
-- Creating illustrations
-- Improving accessibility
-- Designing activities
-- Improving HTML, CSS, and JavaScript
-- Suggesting new ideas
-
-Every contribution helps families around the world.
-
----
-
-# ❤️ Support the Project
-
-Mama's Voice will always remain free and open source.
-
-If this project has helped your family or you would like to support its future, you can contribute through donations.
-
-Your support helps us:
-
-- Create more stories
-- Add new educational activities
-- Translate into more languages
-- Improve accessibility
-- Maintain the project
-- Keep everything free for everyone
-  
-Paypal: info@sbioinformatics.com
----
-
-# 🛠 Built With
-
-- HTML
-- CSS
-- JavaScript
-
----
-
-# 📂 Planned Structure
-
-```
-mamas-voice/
-│
-├── stories/
-│   ├── age-2/
-│   ├── age-3/
-│   ├── age-4/
-│   ├── age-5/
-│   └── age-6/
-│
-├── games/
-├── coloring/
-├── math/
-├── activities/
-├── images/
-├── audio/
-├── translations/
-├── css/
-├── js/
-├── index.html
-└── README.md
-```
-
----
-
-# 🚀 Vision
-
-Our dream is to build the world's largest free childhood learning collection.
-
-Not just stories.
-
-A place where children and parents can:
-
-- Read together
-- Learn together
-- Play together
-- Create together
-- Grow together
-
-One story at a time.
-
----
-
-# 📜 License
-
-This project is released under the MIT License.
+Please read [`SECURITY.md`](./SECURITY.md) for responsible reporting.
