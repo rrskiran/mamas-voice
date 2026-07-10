@@ -2,6 +2,8 @@
 
 **Mama's Voice** is a community-driven open source project dedicated to mothers, children, families, schools, libraries, educators, healthcare providers, authors, artists, translators, and volunteers.
 
+https://www.mamas-voice.com
+
 The goal of Mama's Voice is to help communities create, preserve, translate, and share stories, poems, songs, educational resources, and caring knowledge for children and families.
 
 We want to support a continuous culture of learning, kindness, imagination, health, language, memory, and community care.
