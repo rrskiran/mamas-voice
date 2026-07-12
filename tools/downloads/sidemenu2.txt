@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Side Menu 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            display: flex;
+        }
+
+        /* Side Menu Styling */
+        .sidemenu {
+            height: 100vh;
+            width: 250px;
+            background-color: #111;
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+        }
+
+        .sidemenu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            background: linear-gradient(45deg, #333, #555);
+            margin: 5px 0;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        .sidemenu a:hover, .sidemenu a:active {
+            background: linear-gradient(45deg, #555, #777);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .content h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidemenu">
+    <a href="#" onmouseover="changeContent('home')" ontouchstart="changeContent('home')">Home</a>
+    <a href="#" onmouseover="changeContent('about')" ontouchstart="changeContent('about')">About</a>
+    <a href="#" onmouseover="changeContent('services')" ontouchstart="changeContent('services')">Services</a>
+    <a href="#" onmouseover="changeContent('contact')" ontouchstart="changeContent('contact')">Contact</a>
+</div>
+
+<div class="content" id="content">
+    <h1>Welcome to Side Menu 2</h1>
+    <p>This is a simple page with a side menu that is always visible. The menu highlights as you hover over the links, making it visually appealing and interactive. You can customize this layout further to suit your needs.</p>
+</div>
+
+<script>
+    function changeContent(section) {
+        const content = document.getElementById("content");
+        switch (section) {
+            case 'home':
+                content.innerHTML = "<h1>Home</h1><p>Welcome to the Home section. This is where you can find the latest updates and news.</p>";
+                break;
+            case 'about':
+                content.innerHTML = "<h1>About</h1><p>Learn more about us in the About section. We are dedicated to providing the best services for our clients.</p>";
+                break;
+            case 'services':
+                content.innerHTML = "<h1>Services</h1><p>Explore the variety of services we offer. From consulting to development, we have you covered.</p>";
+                break;
+            case 'contact':
+                content.innerHTML = "<h1>Contact</h1><p>Reach out to us in the Contact section. We would love to hear from you and address your queries.</p>";
+                break;
+            default:
+                content.innerHTML = "<h1>Welcome</h1><p>Select a menu item to display its content.</p>";
+        }
+    }
+</script>
+
+</body>
+</html>

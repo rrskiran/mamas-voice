@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Snippet Studio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0px;
+            background-color: #f9f9f9;
+			
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .download-link {
+            display: block;
+            text-align: center;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .download-link:hover {
+            background-color: #0056b3;
+        }
+
+        .iframe-container {
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            overflow-x: auto;
+            background-color: #fff;
+            padding: 10px;
+        }
+
+        iframe {
+            width: 1000px;
+            height: 500px;
+            border: none;
+            display: block;
+        }
+		
+				        /* Header with Back Button */
+        .header {
+            display: flex;
+            align-items: center;
+			justify-content: space-between; /* Ensure spacing between left, center, and right */
+            padding: 10px 20px;
+            background-color: #4a00c3;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+			position: relative;
+        }
+
+        .header button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        .header button:hover {
+            color: #e0e0e0;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            margin: 0;
+            flex-grow: 1;
+			text-align: center;
+			transform: translateX(-50%); /* Adjust for center alignment */
+			position: absolute; /* Position the title in the center */
+			left: 50%;
+        }
+    
+
+        /* Kid-friendly Mama's Voice learning studio refresh */
+        :root {
+            --studio-a: #5b21b6;
+            --studio-b: #a21caf;
+            --studio-ink: #17122c;
+            --studio-paper: #fffaf0;
+            --studio-line: rgba(23, 18, 44, 0.16);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            height: auto !important;
+            margin: 0;
+            color: var(--studio-ink);
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(255, 214, 107, 0.42) 0 8rem, transparent 8.2rem),
+                radial-gradient(circle at 92% 8%, rgba(15, 118, 110, 0.16) 0 9rem, transparent 9.2rem),
+                linear-gradient(135deg, #fff1c6 0%, #ffe8f3 48%, #dff4ee 100%) !important;
+        }
+
+        .header {
+            position: sticky !important;
+            top: 0;
+            z-index: 20;
+            display: grid !important;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            gap: 10px;
+            align-items: center;
+            padding: 10px 12px !important;
+            background: rgba(255, 250, 240, 0.96) !important;
+            color: var(--studio-ink) !important;
+            border-bottom: 1px solid var(--studio-line);
+            box-shadow: 0 10px 28px rgba(23, 18, 44, 0.14) !important;
+            backdrop-filter: blur(12px);
+        }
+
+        .header h1 {
+            position: static !important;
+            left: auto !important;
+            transform: none !important;
+            margin: 0 !important;
+            min-width: 0;
+            color: var(--studio-a);
+            font-size: clamp(1.05rem, 4.4vw, 1.55rem) !important;
+            line-height: 1.1;
+            text-align: center;
+            letter-spacing: 0;
+        }
+
+        .header button,
+        .home-link,
+        button,
+        .download-link {
+            min-height: 44px;
+            border: 0;
+            border-radius: 999px !important;
+            font-weight: 900;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .header button,
+        .home-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px !important;
+            background: var(--studio-a) !important;
+            color: white !important;
+            box-shadow: 0 8px 18px rgba(23, 18, 44, 0.18);
+        }
+
+        .home-link { background: #06172f !important; }
+
+        .kid-guide {
+            width: min(1120px, calc(100% - 24px));
+            margin: 14px auto 0;
+            padding: 16px;
+            border: 2px solid rgba(255, 183, 3, 0.5);
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(255, 214, 107, 0.76), rgba(255, 255, 255, 0.92));
+            box-shadow: 0 14px 34px rgba(23, 18, 44, 0.12);
+        }
+
+        .kid-guide strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--studio-a);
+            font-size: clamp(1.3rem, 5vw, 2rem);
+            line-height: 1.08;
+        }
+
+        .kid-guide p {
+            margin: 0;
+            color: #2c1d39;
+            font-size: clamp(1.04rem, 3.8vw, 1.22rem);
+            font-weight: 900;
+            line-height: 1.45;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .steps span {
+            padding: 10px;
+            border-radius: 8px;
+            background: white;
+            color: var(--studio-ink);
+            font-size: 0.98rem;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .container {
+            display: grid !important;
+            width: min(1120px, 100%) !important;
+            max-width: 1120px !important;
+            min-height: auto;
+            margin: 0 auto !important;
+            padding: 14px 12px 28px !important;
+            gap: 14px;
+        }
+
+        .editor,
+        .output,
+        #output,
+        #htmlcode-container,
+        .iframe-container {
+            border: 2px solid var(--studio-line) !important;
+            border-radius: 8px !important;
+            background: rgba(255, 250, 240, 0.94) !important;
+            box-shadow: 0 12px 30px rgba(23, 18, 44, 0.12);
+        }
+
+        .editor {
+            padding: 14px;
+            gap: 10px;
+        }
+
+        label,
+        h2 {
+            display: block;
+            margin: 0 0 8px;
+            color: var(--studio-a);
+            font-size: clamp(1.18rem, 4vw, 1.55rem) !important;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        select,
+        textarea {
+            width: 100% !important;
+            border: 2px solid var(--studio-line) !important;
+            border-radius: 8px !important;
+            background: white !important;
+            color: var(--studio-ink);
+            font-size: clamp(1rem, 3.5vw, 1.14rem) !important;
+            font-weight: 800;
+        }
+
+        select { min-height: 48px; padding: 10px !important; }
+
+        textarea {
+            min-height: 220px;
+            padding: 14px !important;
+            font-family: Consolas, 'Courier New', monospace;
+            line-height: 1.45;
+        }
+
+        button,
+        #runButton {
+            padding: 12px 18px !important;
+            background: linear-gradient(135deg, var(--studio-a), var(--studio-b)) !important;
+            color: white !important;
+            font-size: 1.05rem;
+            box-shadow: 0 10px 18px rgba(23, 18, 44, 0.18);
+        }
+
+        .tutorial {
+            margin-top: 10px !important;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f4edff;
+            color: #2c1d39 !important;
+            font-size: clamp(1rem, 3.5vw, 1.14rem) !important;
+            font-weight: 800;
+            line-height: 1.45;
+        }
+
+        .output,
+        #output {
+            min-height: 180px;
+            padding: 14px !important;
+            overflow: auto;
+        }
+
+        #output::before,
+        .output::before {
+            content: 'Output appears here';
+            display: block;
+            margin-bottom: 10px;
+            color: var(--studio-a);
+            font-weight: 900;
+        }
+
+        .download-link {
+            display: inline-flex !important;
+            width: auto !important;
+            max-width: none !important;
+            align-items: center;
+            justify-content: center;
+            margin: 8px 8px 12px 0 !important;
+            padding: 10px 14px !important;
+            background: linear-gradient(135deg, var(--studio-a), var(--studio-b)) !important;
+            color: white !important;
+            box-shadow: 0 10px 18px rgba(23, 18, 44, 0.18);
+        }
+
+        .iframe-container {
+            width: min(100%, 1120px) !important;
+            max-width: 1120px !important;
+            margin: 0 auto 20px !important;
+            padding: 12px !important;
+            overflow-x: auto;
+        }
+
+        iframe { max-width: 100%; }
+
+        body > h1,
+        body > h2,
+        body > .download-link,
+        body > .iframe-container {
+            margin-left: max(12px, calc((100vw - 1120px) / 2));
+            margin-right: max(12px, calc((100vw - 1120px) / 2));
+        }
+
+        @media (min-width: 860px) {
+            .container { grid-template-columns: 1fr; }
+            .steps { width: min(640px, 100%); }
+        }
+
+        @media (max-width: 560px) {
+            .header { grid-template-columns: auto auto; }
+            .header h1 { grid-column: 1 / -1; grid-row: 2; }
+            .steps { grid-template-columns: 1fr; }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header with Back Button -->
+    <div class="header">
+        <button onclick="location.href='../index.html'">Lessons</button>
+        <h1>JS Snippet Studio</h1>
+        <a class="home-link" href="../../../index.html">Home</a>
+    </div>
+
+    <section class="kid-guide">
+        <strong>JS Snippet Studio</strong>
+        <p>Explore small menu examples. Open the preview, download the code, and edit it later in your own file.</p>
+        <div class="steps"><span>1. Preview</span><span>2. Download</span><span>3. Edit later</span></div>
+    </section>
+
+
+<h2>Side Menu 1</h2>
+<!-- Download button for sidemenu.html -->
+<a href="downloads/sidemenu.txt" class="download-link" target="_blank">Download Raw File</a>
+<a href="https://www.mamas-voice.com/html_css_js/js/tools/downloads/sidemenu.zip" class="download-link" target="_blank" rel="noopener noreferrer external">Download Zip File</a>
+<div class="iframe-container">
+    <iframe src="downloads/sidemenu.html"></iframe>
+</div>
+
+<h2>Side Menu 2</h2>
+<!-- Download button for sidemenu2.html -->
+<a href="downloads/sidemenu2.txt" class="download-link" target="_blank">Download Raw File</a>
+<a href="https://www.mamas-voice.com/html_css_js/js/tools/downloads/sidemenu2.zip" class="download-link" target="_blank" rel="noopener noreferrer external">Download Zip File</a>
+<div class="iframe-container">
+    <iframe src="downloads/sidemenu2.html"></iframe>
+</div>
+
+<h2>Mobile Menu 1</h2>
+<a href="downloads/mobilemenu1.txt" class="download-link" target="_blank">Download Raw File</a>
+<a href="https://www.mamas-voice.com/html_css_js/js/tools/downloads/mobilemenu1.zip" class="download-link" target="_blank" rel="noopener noreferrer external">Download Zip File</a>
+<div class="iframe-container">
+    <iframe src="downloads/mobilemenu1.html"></iframe>
+</div>
+
+<h2>Mobile Menu 2</h2>
+<a href="downloads/mobilemenu2.txt" class="download-link" target="_blank">Download Raw File</a>
+<a href="https://www.mamas-voice.com/html_css_js/js/tools/downloads/mobilemenu2.zip" class="download-link" target="_blank" rel="noopener noreferrer external">Download Zip File</a>
+<div class="iframe-container">
+    <iframe src="downloads/mobilemenu2.html"></iframe>
+</div>
+
+<h2>Mobile Menu 3</h2>
+<a href="downloads/mobilemenu3.txt" class="download-link" target="_blank">Download Raw File</a>
+<a href="https://www.mamas-voice.com/html_css_js/js/tools/downloads/mobilemenu3.zip" class="download-link" target="_blank" rel="noopener noreferrer external">Download Zip File</a>
+<div class="iframe-container">
+    <iframe src="downloads/mobilemenu3.html"></iframe>
+</div>
+
+<h2>Mobile Menu 4</h2>
+<a href="downloads/mobilemenu4.txt" class="download-link" target="_blank">Download Raw File</a>
+<a href="https://www.mamas-voice.com/html_css_js/js/tools/downloads/mobilemenu4.zip" class="download-link" target="_blank" rel="noopener noreferrer external">Download Zip File</a>
+<div class="iframe-container">
+    <iframe src="downloads/mobilemenu4.html"></iframe>
+</div>
+
+<h2>Mobile Menu 5</h2>
+<a href="downloads/mobilemenu5.txt" class="download-link" target="_blank">Download Raw File</a>
+<a href="https://www.mamas-voice.com/html_css_js/js/tools/downloads/mobilemenu5.zip" class="download-link" target="_blank" rel="noopener noreferrer external">Download Zip File</a>
+<div class="iframe-container">
+    <iframe src="downloads/mobilemenu5.html"></iframe>
+</div>
+
+<script>
+document.querySelectorAll('a[href$=".zip"]').forEach((link) => {
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener noreferrer external');
+    link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href');
+        const zipUrl = /^https?:\/\//i.test(href)
+            ? href
+            : new URL(href, window.location.href).href;
+        if (window.cordova && typeof window.open === 'function') {
+            event.preventDefault();
+            window.open(zipUrl, '_system');
+        }
+    });
+});
+</script>
+</body>
+</html>

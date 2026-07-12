@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Side Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Side Menu Styling */
+        .sidemenu {
+            height: 100%;
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: -250px;
+            background-color: #111;
+            overflow-x: hidden;
+            transition: 0.3s;
+            padding-top: 60px;
+        }
+
+        .sidemenu a {
+            padding: 10px 15px;
+            text-decoration: none;
+            font-size: 18px;
+            color: white;
+            display: block;
+            transition: 0.3s;
+            background: linear-gradient(45deg, #333, #555);
+            border-radius: 5px;
+            margin: 5px 10px;
+        }
+
+        .sidemenu a:hover {
+            background: linear-gradient(45deg, #555, #777);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .sidemenu .closebtn {
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            font-size: 24px;
+            margin-left: 50px;
+        }
+
+        /* Main content */
+        #main {
+            transition: margin-left 0.3s;
+            padding: 20px;
+        }
+
+        /* Open Button */
+        .openbtn {
+            font-size: 20px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #111, #333);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .openbtn:hover {
+            background: linear-gradient(45deg, #333, #555);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Content Display */
+        #content {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div id="mySidemenu" class="sidemenu">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeMenu()">&times;</a>
+    <a href="#" onclick="changeContent('Home')">Home</a>
+    <a href="#" onclick="changeContent('About')">About</a>
+    <a href="#" onclick="changeContent('Services')">Services</a>
+    <a href="#" onclick="changeContent('Contact')">Contact</a>
+</div>
+
+<div id="main">
+    <button class="openbtn" onclick="openMenu()">☰ Open Side Menu</button>
+    <h2>Side Menu Example</h2>
+    <div id="content">Click on the menu items to change this content.</div>
+</div>
+
+<script>
+    function openMenu() {
+        document.getElementById("mySidemenu").style.left = "0";
+        document.getElementById("main").style.marginLeft = "250px";
+    }
+
+    function closeMenu() {
+        document.getElementById("mySidemenu").style.left = "-250px";
+        document.getElementById("main").style.marginLeft = "0";
+    }
+
+    function changeContent(section) {
+        const content = document.getElementById("content");
+        switch (section) {
+            case 'Home':
+                content.innerHTML = "<h3>Welcome Home</h3><p>This is the home section of the website.</p>";
+                break;
+            case 'About':
+                content.innerHTML = "<h3>About Us</h3><p>Learn more about what we do and our mission.</p>";
+                break;
+            case 'Services':
+                content.innerHTML = "<h3>Our Services</h3><p>Discover the variety of services we offer to our clients.</p>";
+                break;
+            case 'Contact':
+                content.innerHTML = "<h3>Contact Us</h3><p>Get in touch with us for more information.</p>";
+                break;
+            default:
+                content.innerHTML = "<h3>Welcome</h3><p>Select a menu item to display its content.</p>";
+        }
+    }
+</script>
+
+</body>
+</html>

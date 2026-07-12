@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu 1</title>
+    <style>
+        .menu { position: fixed; bottom: 0; width: 100%; background-color: #f8f9fa; display: flex; justify-content: space-around; border-top: 1px solid #ddd; padding: 10px; }
+        .menu-icon { text-align: center; color: #555; }
+        .menu-icon i { font-size: 24px; }
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <div class="menu-icon"><i>🏠</i><br>Home</div>
+        <div class="menu-icon"><i>🔍</i><br>Search</div>
+        <div class="menu-icon"><i>❤️</i><br>Favorites</div>
+        <div class="menu-icon"><i>⚙️</i><br>Settings</div>
+    </div>
+</body>
+</html>
